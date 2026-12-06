@@ -1,0 +1,87 @@
+:root{
+  --cream:#f7f2e8;
+  --cream-2:#efe6d6;
+  --burgundy:#5c0f26;
+  --burgundy-deep:#3a0716;
+  --flower:min(82vw, 58svh, 640px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--cream);overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{
+  background:
+    radial-gradient(120% 90% at 50% 40%, #faf6ee 0%, var(--cream) 55%, var(--cream-2) 100%);
+  font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:4;pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 55%, rgba(92,15,38,.07) 100%)}
+
+.stage{
+  position:relative;z-index:2;height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(8px, 2.2svh, 26px);
+  padding:max(env(safe-area-inset-top),12px) 16px max(env(safe-area-inset-bottom),12px);
+}
+
+/* ------------------------------------------------ flower container */
+.flower-box{position:relative;width:var(--flower);aspect-ratio:1/1}
+.flower{position:absolute;inset:0;transform-origin:54% 55%;will-change:transform}
+.flower.breathe{animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{
+  0%,100%{transform:scale(1) rotate(0deg)}
+  50%{transform:scale(1.018) rotate(.35deg)}
+}
+
+.glow{position:absolute;inset:-12%;border-radius:50%;opacity:0;
+  background:radial-gradient(circle, rgba(140,28,58,.20) 0%, rgba(140,28,58,.07) 40%, transparent 68%);
+  filter:blur(8px);transition:opacity 3.5s ease 1.5s}
+.shadow{position:absolute;left:18%;right:18%;bottom:-5%;height:7%;border-radius:50%;opacity:0;
+  background:radial-gradient(ellipse, rgba(58,7,22,.28), transparent 70%);filter:blur(10px);
+  transition:opacity 3s ease 3s}
+.is-playing .glow{opacity:1}
+.is-playing .shadow{opacity:1}
+.is-done .glow{animation:glowPulse 6s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.75}}
+
+/* ------------------------------------------------ layers */
+.layer{position:absolute;pointer-events:none}
+.layer img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.petal,.stamens{transform-origin:var(--ox) var(--oy)}
+
+/* initial (closed / hidden) state, applied before JS starts the timeline */
+.petal img{opacity:0;transform-origin:var(--ox) var(--oy);filter:brightness(.55) saturate(.9)}
+.heart img{opacity:0}
+.stamens img{opacity:0;transform-origin:var(--ox) var(--oy)}
+
+/* gentle sway of every petal once open (wrapper, so it never fights the opening animation) */
+.petal.sway{animation:sway var(--sd,7s) ease-in-out var(--sdl,0s) infinite}
+@keyframes sway{
+  0%,100%{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(var(--sa,.9deg)) scale(1.012)}
+}
+.stamens.sway{animation:stamenSway 5.5s ease-in-out infinite}
+@keyframes stamenSway{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.2deg)}}
+
+/* ------------------------------------------------ title */
+.title{
+  font-weight:500;font-style:italic;color:var(--burgundy);
+  font-size:clamp(2.2rem, 8.5vw, 4.6rem);
+  letter-spacing:.06em;line-height:1.1;text-align:center;
+  opacity:0;transform:translateY(26px);filter:blur(6px);
+  text-shadow:0 1px 0 rgba(255,255,255,.6), 0 8px 30px rgba(92,15,38,.18);
+  transition:opacity 2.2s cubic-bezier(.2,.7,.2,1), transform 2.2s cubic-bezier(.2,.7,.2,1), filter 2.2s ease;
+}
+.title.show{opacity:1;transform:translateY(0);filter:blur(0)}
+.title.float{animation:titleFloat 6s ease-in-out infinite}
+@keyframes titleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+@media (max-width:480px){ :root{--flower:min(92vw, 54svh)} }
+@media (max-height:520px) and (orientation:landscape){
+  .stage{flex-direction:row;gap:4vw}
+  :root{--flower:min(60vh, 46vw)}
+  .title{font-size:clamp(1.8rem,5vw,3.4rem)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .flower.breathe,.petal.sway,.stamens.sway,.title.float,.is-done .glow{animation:none}
+}
