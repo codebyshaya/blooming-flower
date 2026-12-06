@@ -2,7 +2,7 @@
 
 An interactive web experience that animates a dark burgundy flower blooming petal by petal, accompanied by floating particles and a gentle breathing motion. Built using Python image processing (**OpenCV** & **NumPy**), **Flask**, **HTML5**, **CSS3**, and **JavaScript**.
 
-🔗 **Live Demo:** `https://<your-username>.github.io/<repository-name>/` *(Replace with your GitHub Pages link)*
+🔗 **Live Demo:** `https://codebyshaya.github.io/blooming-flower/` *(Replace with your GitHub Pages link)*
 
 ---
 
